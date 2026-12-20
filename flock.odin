@@ -21,6 +21,17 @@ IsKeyPressedRepeat :: proc(key: rl.KeyboardKey) -> bool {
 	return rl.IsKeyPressed(key) || rl.IsKeyPressedRepeat(key)
 }
 
+close_divisible_int :: proc(origin: $T, divisor: T) -> T {
+	INT_TYPE :: i64
+
+	bot := INT_TYPE(origin) / INT_TYPE(divisor)
+	bot *= INT_TYPE(divisor)
+
+	if bot < INT_TYPE(origin) do bot += INT_TYPE(divisor)
+
+	return T(bot)
+}
+
 // #region Commands
 command_help :: proc() {
 	fmt.println("help command")
@@ -101,7 +112,12 @@ menu_item_cursor: int
 // #endregion
 
 main :: proc() {
-	rl.InitWindow(512, 629, "flock")
+	//rl.InitWindow(512, 629, "flock")
+	rl.InitWindow(
+		auto_cast (close_divisible_int(500, int(font_size))),
+		auto_cast (close_divisible_int(600, int(font_size))),
+		"flock",
+	)
 	defer rl.CloseWindow()
 
 	font := rl.LoadFontFromMemory(
