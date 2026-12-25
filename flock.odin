@@ -4,12 +4,6 @@ import "core:fmt"
 import "core:strings"
 import rl "vendor:raylib"
 
-// #region Colors
-BACKGROUND_MAIN: rl.Color : {0xDD, 0xDD, 0xDD, 0xFF}
-BACKGROUND_MENU_ITEM_INACTIVE: rl.Color : {0xBB, 0xBB, 0xBB, 0xFF}
-BACKGROUND_MENU_ITEM_ACTIVE: rl.Color : {0xAA, 0xAA, 0xAA, 0xFF}
-// #endregion
-
 input: [dynamic]u8
 input_cursor: int
 
@@ -31,33 +25,6 @@ close_divisible_int :: proc(origin: $T, divisor: T) -> T {
 
 	return T(bot)
 }
-
-// #region Commands
-command_help :: proc() {
-	fmt.println("help command")
-}
-// #endregion
-
-// #region Menu item
-Command :: struct {
-	fn: proc(),
-}
-
-Application :: struct {}
-
-MenuItemKind :: union {
-	Command,
-	Application,
-}
-
-MenuItem :: struct {
-	name: string,
-	as:   MenuItemKind,
-}
-
-menu_items: [dynamic]MenuItem
-menu_item_cursor: int
-// #endregion
 
 main :: proc() {
 	load_xdg_desktop_entries()

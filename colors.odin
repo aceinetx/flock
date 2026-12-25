@@ -1,0 +1,7 @@
+package flock
+
+import rl "vendor:raylib"
+
+BACKGROUND_MAIN: rl.Color : {0xDD, 0xDD, 0xDD, 0xFF}
+BACKGROUND_MENU_ITEM_INACTIVE: rl.Color : {0xBB, 0xBB, 0xBB, 0xFF}
+BACKGROUND_MENU_ITEM_ACTIVE: rl.Color : {0xAA, 0xAA, 0xAA, 0xFF}
